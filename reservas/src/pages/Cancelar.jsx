@@ -64,7 +64,7 @@ function Cancelar() {
         </button>
       )}
 
-      <p style={{ marginTop: "24px" }}><Link to="/">Volver a reservar una hora</Link></p>
+      <p style={{ marginTop: "24px" }}><Link to="/reservar">Volver a reservar una hora</Link></p>
     </div>
   )
 }

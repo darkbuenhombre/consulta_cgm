@@ -102,7 +102,7 @@ button {
   transition: background-color 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
 /* Los estilos en línea usan estas variables, así el hover funciona sin clases. */
-button:hover:not(:disabled) {
+button:hover:not(:disabled), a:hover {
   --accion: var(--azul-700);
   --accion-suave: var(--azul-50);
   --accion-tenue: var(--azul-100);

@@ -17,6 +17,9 @@ function simularBackend(reservar = () => respuesta(201, {})) {
   })
 }
 
+// Por defecto las pruebas parten en el formulario; las de inventario cambian la ruta.
+beforeEach(() => window.history.pushState({}, "", "/reservar"))
+
 async function completarFormulario() {
   render(<App />)
   const campos = {
@@ -44,6 +47,20 @@ test("muestra el formulario con los servicios del backend", async () => {
   expect(screen.getByText("Dr. Cleomenes García")).toBeInTheDocument()
   expect(screen.getByText("Primero selecciona una fecha.")).toBeInTheDocument()
   expect(await screen.findByRole("option", { name: "Limpieza dental" })).toBeInTheDocument()
+})
+
+test("la página de inicio muestra los servicios y lleva a la reserva", async () => {
+  simularBackend()
+  window.history.pushState({}, "", "/")
+  render(<App />)
+  expect(await screen.findByRole("heading", { name: "Limpieza dental" })).toBeInTheDocument()
+
+  expect(screen.getByRole("heading", { name: "Nuestro equipo" })).toBeInTheDocument()
+
+  fireEvent.click(screen.getAllByRole("link", { name: "Reservar hora" })[0])
+
+  expect(window.location.pathname).toBe("/reservar")
+  expect(screen.getByRole("button", { name: "Confirmar reserva" })).toBeInTheDocument()
 })
 
 test("envía la reserva y muestra la confirmación", async () => {

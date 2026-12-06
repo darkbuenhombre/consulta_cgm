@@ -67,7 +67,7 @@ export function enviarCancelacion(reserva) {
     html: plantilla(`
       <p>Hola ${escaparHtml(reserva.nombre)}, tu hora de ${escaparHtml(reserva.servicio)} del
       ${fechaLegible(reserva.fecha)} a las ${reserva.hora} hrs fue cancelada.</p>
-      <p>Puedes reservar una nueva hora cuando quieras en <a href="${config.frontendUrl}" style="color: #2C5F4A;">${config.frontendUrl}</a>.</p>`)
+      <p>Puedes reservar una nueva hora cuando quieras en <a href="${config.frontendUrl}/reservar" style="color: #2C5F4A;">${config.frontendUrl}</a>.</p>`)
   })
 }
 
